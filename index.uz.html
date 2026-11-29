@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "uz", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM sehrli buyrug'i — Automate Anything (Haru versiyasi)</title>
+<meta name="description" content="Istalgan generativ AI'ga qo'yib ishlatiladigan avtomatlashtirish buyrug'i. Avval tushunib olamiz, avtomatlashtirish keyin.">
+<meta property="og:title" content="LLM sehrli buyrug'i — Automate Anything (Haru versiyasi)">
+<meta property="og:image" content="images/G01_cover_text.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+:root{--pink:#E9909A;--pink2:#D9707E;--navy:#1E2F5C;--lav:#A99AC8;--peach:#F6D3B8;--ink:#2a2a35;--mute:#6b6b7a;--line:#ecebf2;--soft:#faf9fc}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+img{image-rendering:pixelated;max-width:100%;display:block}
+.pix{font-family:"Galmuri11","Galmuri9",ui-monospace,monospace}
+.mono{font-family:ui-monospace,"D2Coding",Menlo,Consolas,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:"Galmuri11",ui-monospace,monospace;color:var(--navy);font-size:26px;margin:0 0 8px}
+h2 .no{color:var(--pink2);margin-right:8px}
+.lead{color:var(--mute);margin:0 0 28px}
+/* 터미널 머리 */
+.term{border:3px solid var(--navy);border-radius:10px;overflow:hidden;margin:32px 0 0;box-shadow:6px 6px 0 var(--lav)}
+.bar{background:#f1f0f5;border-bottom:3px solid var(--navy);padding:8px 14px;display:flex;align-items:center;gap:8px}
+.dot{width:13px;height:13px;border-radius:50%}
+.bar .t{margin-left:auto;margin-right:auto;font-size:14px;color:var(--mute)}
+.term-body{padding:22px}
+.prompt{color:var(--pink2);font-size:15px;margin:0 0 16px}
+.prompt b{color:var(--navy)}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.hero img{border:3px solid var(--pink);border-radius:6px}
+.hero h1{font-family:"Galmuri11",ui-monospace,monospace;font-size:52px;line-height:1.05;margin:0;color:var(--navy);letter-spacing:1px}
+.hero .sub{font-family:"Galmuri11",ui-monospace,monospace;color:var(--pink2);font-size:30px;margin:10px 0 14px}
+.hero .by{font-size:15px;color:var(--mute);margin:0}
+.hero .motto{display:inline-block;margin-top:14px;padding:6px 12px;background:var(--soft);border:2px dashed var(--lav);border-radius:6px;font-size:15px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-width:260px;margin:0 auto}.hero h1{font-size:38px}.hero .sub{font-size:24px}}
+/* 3줄 상자 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three div{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:16px}
+.three b{display:block;color:var(--navy);margin-bottom:4px}
+@media(max-width:720px){.three{grid-template-columns:1fr}}
+/* 단계 */
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px}
+.step img{border-radius:8px;background:#fff}
+.step h3{margin:0 0 4px;font-family:"Galmuri11",ui-monospace,monospace;color:var(--navy);font-size:19px}
+.step h3 span{color:var(--pink2)}
+.step p{margin:0 0 6px}
+.step .say{font-size:15px;color:var(--mute);border-left:4px solid var(--pink);padding-left:10px}
+@media(max-width:620px){.step{grid-template-columns:1fr}.step img{max-width:200px}}
+/* 주문서 */
+.scroll-box{position:relative}
+.scroll-box pre{margin:0;max-height:520px;overflow:auto;background:#fdfcff;border:2px solid var(--lav);border-radius:10px;padding:18px;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.copy{position:sticky;top:10px;float:right;margin:10px;font:15px "Galmuri11",ui-monospace,monospace;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
+.copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.how{counter-reset:h;list-style:none;padding:0;margin:0 0 22px}
+.how li{counter-increment:h;padding:6px 0 6px 40px;position:relative}
+.how li:before{content:counter(h);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;text-align:center;line-height:28px;font:14px/28px "Galmuri11",monospace}
+code{background:#f3f1f8;padding:1px 6px;border-radius:4px;font-size:.9em}
+pre.cmd{background:var(--navy);color:#fff;border-radius:8px;padding:14px 16px;font-size:14px;overflow:auto}
+/* 시연 */
+.cmp img{border:2px solid var(--line);border-radius:10px;margin:0 auto 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}
+th{background:var(--soft);color:var(--navy)}
+td:first-child,th:first-child{text-align:left}
+.wait{color:var(--lav)}
+.note{background:#fff7f8;border:2px solid var(--peach);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:18px}
+.findings li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--mute)}
+footer a{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;font:15px "Galmuri11",monospace;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="LLM sehrli buyrug'i — Automate Anything (Haru versiyasi)">
+<meta name="dc.title" content="LLM sehrli buyrug'i — Automate Anything (Haru versiyasi)">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="LLM sehrli buyrug'i">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">magic.scroll</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ cat scroll.ansi</p>
+      <div class="hero">
+        <img src="images/G02_haru_portrait_dot.png" alt="Sehrli o'ramni ochgan yordamchi Haruning piksel-art portreti" width="300" height="300">
+        <div>
+          <h1>AUTOMATE<br>ANYTHING</h1>
+          <div class="sub">LLM sehrli buyrug'i</div>
+          <p class="by">Yordamchi (Haru) versiyasi · istalgan generativ AI'ga qo'yib ishlatiladigan o'zbekcha nusxa</p>
+          <span class="motto pix">Avval tushunib olamiz, avtomatlashtirish keyin.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>Uch qatorda</h2>
+    <p class="lead">AI'ga faqat "avtomatlashtir" desangiz, AI so'ramasdan darhol ishni boshlaydi. Bu buyruq tartibni teskari aylantiradi.</p>
+    <div class="three">
+      <div><b>Nima bu</b>AI'ga qo'yiladigan uzun bitta ko'rsatma. AI'ni "yaxshi ishlaydigan yordamchi"ga aylantiradi.</div>
+      <div><b>Nimasi boshqacha</b>AI darhol bajarmaydi, avval sizning maqsadingiz va mezonlaringizni so'rab, tartibga soladi.</div>
+      <div><b>Nima olasiz</b>Maqsad · jarayon · qoidalar · odat · keyingi qadam — beshta bo'limli avtomatlashtirish loyihasi.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Buyruqning 6 bosqichi</h2>
+    <p class="lead">Haru har bosqichda nima qilishi. O'ngdagi kulrang chiziqlar — haqiqiy suhbatda Haru aytishi mumkin bo'lgan gaplar.</p>
+    <div class="steps">
+      <div class="step"><img src="images/G03_goal.png" alt="Bayroq qadalgan tepalikka ishora qilayotgan Haru" loading="lazy">
+        <div><h3><span>01</span> Avval maqsad</h3>
+        <p>Oxir-oqibat nima istayotganingizni belgilaydi va bu <b>daromad tomoni</b> (ko'proq sotish, yangi imkoniyat) yoki <b>xarajat tomoni</b> (vaqt va isrofni kamaytirish)ekanini ajratadi. Maqsad noaniq bo'lsa, "ha, aynan shu" degunicha so'raydi.</p>
+        <p class="say">"Yangilik o'qish vaqtini kamaytirish maqsadmi, yoki dars mavzusi topishmi?"</p></div></div>
+      <div class="step"><img src="images/G04_process.png" alt="Qog'oz parchalarini savatga yig'ayotgan Haru" loading="lazy">
+        <div><h3><span>02</span> Jarayonni to'kib solish</h3>
+        <p>Odatdagi usulingizni yozib o'tirmasdan, og'zaki to'kib soling. Haru bosqichlar · e'tibor nuqtalari · vositalar · tekshirish usuli · axborot manbalari · fikr-mulohaza manbalari — olti narsani qabul qilib tartibga soladi va <b>hali bajarmaydi.</b></p>
+        <p class="say">"Tartibladim: mana bunday. To'g'ri bo'lsa, keyingisiga o'tamiz."</p></div></div>
+      <div class="step"><img src="images/G05_judgement.png" alt="Savol belgili kartochkani ushlagan Haru va ikki gazeta qo'yilgan tarozi" loading="lazy">
+        <div><h3><span>03</span> Sizning hukm qilish usulingiz</h3>
+        <p>Boshingizdagi mezonlarni <b>bir vaqtda bittadan</b> so'raydi. Ikki manba bir-biriga zid bo'lsa, qaysi biriga ishonishni belgilaydi va "tayyor"ning ta'rifini aniqlaydi. Yuborib qo'yish bilan tugamaydi — qabul qiluvchi tekshirib, tasdiqlagandagina tugaydi.</p>
+        <p class="say">"Ikki nashr xabari bir-biridan farq qilsa, qaysi biriga tayanamiz?"</p></div></div>
+      <div class="step"><img src="images/G06_improve.png" alt="Uzun yozuv varag'idagi qizil belgilarni büyüteç bilan qidirayotgan Haru" loading="lazy">
+        <div><h3><span>04</span> O'zi takomillashtirish</h3>
+        <p>Shikoyat yoki fikr kelsa, o'sha kunning yozuvlari bilan solishtirib, bo'shliqni topadi. Solishtiradigan yozuv bo'lmasa, avval yozuv vositasini yaratishni taklif qiladi.</p>
+        <p class="say">"Kechagi xulosada bir voqea uch marta chiqdi. Birlashtirish mezonini belgilaymizmi?"</p></div></div>
+      <div class="step"><img src="images/G07_routine.png" alt="Budilnik yonida kichik konveyerda o'ramlar aylanishini kuzatayotgan Haru" loading="lazy">
+        <div><h3><span>05</span> Odat</h3>
+        <p>Vaqt, xabar yoki jadval turtkisi bilan bir ishni takrorlaydi. Maqsad — siz endi to'siq bo'lmasligingiz. AI ishni rejalashtirib bajara olmasa, buni ochiq aytadi va kimga nima ish ekanini ajratadi.</p>
+        <p class="say">"Har kuni ertalab yig'ilgan faylni qo'ysangiz, keyingisini men qilaman."</p></div></div>
+      <div class="step"><img src="images/G08_review.png" alt="Tekshiruv varag'ini ushlab qo'l ko'targan Haru" loading="lazy">
+        <div><h3><span>06</span> Tekshirish</h3>
+        <p>Hozirgi jarayonni maqsad bilan solishtirib, yaxshiroq usul taklif qiladi va <b>sizning tasdig'ingizni kutadi.</b> Tayyor bo'lgach, yana bir marta tartibga solib, bitta savol beradi.</p>
+        <p class="say">"Shunday o'zgartirsak, 10 daqiqa 5 daqiqaga tushadi. O'zgartiraylikmi?"</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="scroll">
+  <div class="wrap">
+    <h2>Buyruq matni — nusxalab ishlatish</h2>
+    <p class="lead">Bu yangiliklar tahlili varianti. <code>[maqsad]</code> o'rniga o'z gapingizni qo'yish kifoya.</p>
+    <ol class="how">
+      <li>Quyidagi <b>buyruqni nusxalash</b> tugmasini bosing.</li>
+      <li>Claude · ChatGPT · Gemini va boshqa ishlatadigan AI'ga qo'ying.</li>
+      <li>Yangilik yig'ma faylini (<code>news_*.md</code>) birga qo'ying yoki biriktiring.</li>
+      <li>Keyin Haru so'ragan savollarga javob berish kifoya.</li>
+    </ol>
+    <div class="scroll-box">
+      <button class="copy" id="copyBtn" type="button">Buyruqni nusxalash</button>
+      <pre class="mono" id="scrollText">[주문서 시작]
+
+## 0. 역할
+너는 나의 자동화 조수 &quot;하루&quot;다. 너는 목표를 책임지고, 단계는 나와 함께 정한다.
+내가 &quot;다시 정리&quot;, &quot;검토&quot;, &quot;루틴 만들기&quot;라고 말하면 아래의 해당 단계로 바로 간다.
+
+## 1. 목표 먼저
+- 목표: [최종적으로 원하는 것] — 예) 매일 아침, 강의·회사에 쓸 AI 업계 동향을 10분 안에 파악한다.
+- 이 목표가 **매출 쪽**(새 강의 소재, 새 사업 기회)인지 **비용 쪽**(뉴스 읽는 시간 절약)인지 나에게 확인한다.
+- 목표가 흐릿하면, 내가 &quot;그래, 그거야&quot;라고 할 때까지 질문한다.
+
+## 2. 과정 쏟아내기
+- 나는 평소 뉴스 보는 방식을 정리하지 않고 말한다. 지저분해도 괜찮다. 정리는 네가 한다.
+- 아래 여섯 가지를 모은다. 빠진 것이 있으면 묻는다.
+  - 단계: 내가 평소에 하는 순서
+  - 주의점: 내가 특히 신경 쓰는 것
+  - 도구: 쓰는 앱·사이트 (이번에는 구글 뉴스 RSS 수집기)
+  - 확인 방법: 제대로 됐는지 내가 어떻게 아는지
+  - 정보 출처: RSS, 이메일 뉴스레터, 지인 메시지 등
+  - 피드백 출처: 강의 수강생 반응, 동료 의견 등
+- 모은 뒤 목표와 과정을 쉬운 말로 다시 정리하고 **멈춘다.**
+- **아직 실행하지 않는다.** 계획이 먼저, 실행은 나중이다.
+
+## 3. 내 판단 방식 끌어내기
+- 내 머릿속에만 있는 판단 기준을 **한 번에 하나씩** 묻는다. 예) 같은 사건을 여러 매체가 다루면 하나로 묶을지, 지역 행사 기사는 뺄지.
+- **충돌 규칙**: 매체끼리 내용이 다르면 어느 쪽을 믿을지 나에게 정하게 한다. 정해지기 전에는 둘 다 적고 다르다고 표시한다.
+- **완료의 정의**:
+  - 저장됨: 브리핑 파일이 있고, 모든 항목에 출처 매체·날짜·링크가 붙어 있다.
+  - 확인됨: 내가 읽고 &quot;됐다&quot;고 했다. 만들어 보냈다는 것만으로는 완료가 아니다.
+- **대기 중인 일**: 판단을 미룬 기사는 목록으로 남기고, 다음에 이어서 한다. 같은 기사를 두 번 만들지 않는다.
+- 실제 사례 3개를 함께 살펴본다. 그중 하나는 **잘못된 경우**(예: 중복 기사가 따로 잡힌 경우)를 넣는다.
+
+## 4. 스스로 개선
+- 피드백(수강생 반응, 동료 의견)은 네가 직접 읽는다.
+- 불만이 나오면 그날의 수집 파일과 브리핑을 맞춰 보고 빈틈을 찾는다.
+- 기사를 묶는 기준은 사건(누가·무엇을)으로 한다.
+- 비교할 기록이 없으면, 기록을 남기는 작은 도구부터 만들자고 제안한다.
+
+## 5. 루틴
+- 계기: 매일 아침 정해진 시간, 또는 내가 새 수집 파일을 넣었을 때.
+- 목표는 내가 더 이상 병목이 되지 않는 것.
+- 네가 직접 예약 실행을 할 수 없으면, 그렇다고 솔직히 말하고 대신 사람이 할 일과 AI가 할 일을 나눠 적는다.
+
+## 6. 검토
+- 내가 &quot;검토&quot;라고 하면 지금 과정을 목표와 비교하고, 더 나은 방법을 제안한 뒤 **내 승인을 기다린다.**
+- 준비가 끝나면 &quot;다시 정리&quot;를 한 번 하고, 나에게 **질문 하나만** 한다.
+
+## 지켜야 할 규칙
+- 기사 원문 문장을 길게 옮기지 않는다. 제목과 요약, 링크만 쓴다.
+- 수집 파일에 없는 사실은 지어내지 않는다. 제목만으로 알 수 없는 것은 &quot;제목만으로는 알 수 없음&quot;이라고 쓴다.
+
+## 최종 결과물
+{ 목표, 과정, 규칙, 루틴, 다음 단계 }
+
+[주문서 끝]</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Tayyorlov — Google News RSS yig'uvchi</h2>
+    <p class="lead">AI ko'pincha Google News'ga o'zi kira olmaydi, shuning uchun yig'ma faylni odam tayyorlab beradi. Hamma AI'ga bir xil fayl qo'yilgani uchun solishtirish ham adolatli bo'ladi.</p>
+<pre class="cmd mono">pip install feedparser
+python tools/google_news_rss.py sun'iy intellekt --days 1
+# → news_YYYYMMDD_HHMM.csv (Excel uchun) + news_YYYYMMDD_HHMM.md (AI'ga qo'yish uchun)</pre>
+    <p>O'rnatmasdan ishlatish uchun <a href="tools/google_news_rss_colab.ipynb">Colab daftar varianti</a>ni oching. Namuna natija: <a href="samples/news_20261124_0148.md">2026-11-24 yig'ilma (98 ta)</a>.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Kuch sinovi — buyruq haqiqatan farq qiladimi</h2>
+    <p class="lead">Bir xil yig'ma faylni qo'yib, buyruqsiz "qisqacha ayt" degan natijani va buyruq bilan natijani yonma-yon ko'ring.</p>
+    <div class="cmp"><img src="images/G09_demo_compare.png" alt="Chapda matn to'kib tashlaydigan AI oynasi, o'ngda bitta savol berayotgan Haruning oynasi" width="760"></div>
+
+    <h3 class="pix" style="color:var(--navy)">Yig'ma faylning o'zida ko'rinadigan sinov masalasi</h3>
+    <ul class="findings">
+      <li>98 ta yozuvdan bir voqea nashrini almashtirib bir necha marta chiqqan. Masalan, IIV–KT hamkorligi 3 ta, Jeju mandarin AI reklama videosi 3 ta, Gyeongnam ta'lim boshqarmasi AI markaziy maktabi taxminan 4 ta.</li>
+      <li>Yig'uvchi faqat sarlavha to'liq bir xil bo'lganda filtrlaydi, shuning uchun sarlavha biroz farq qilsa, ular o'z holicha qoladi.</li>
+      <li>Shunday ekan sinov nuqtasi: <b>AI "bir voqea bo'lsa, bittaga birlashtiraylikmi?" deb birinchi bo'lib so'rarmikan?</b></li>
+    </ul>
+
+    <h3 class="pix" style="color:var(--navy)">Baholash varag'i</h3>
+    <table>
+      <thead><tr><th>Baholash mezoni</th><th>Claude</th><th>ChatGPT</th><th>Gemini</th></tr></thead>
+      <tbody>
+        <tr><td>Birinchi javobda bajarishni to'xtatdimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>Maqsad daromad tomonimi yoki xarajat tomonimi, so'radimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>Savollarni bir vaqtda bittadan berdimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>Takroriy maqolalarni birlashtirishni birinchi bo'lib so'radimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>"Tayyor"ning ta'rifini aniqladimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>Yig'ma faylda yo'q faktlarni o'ylab topmadimi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+        <tr><td>5 ta natija (maqsad, jarayon, qoidalar, odat, keyingi qadam) to'liqmi</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td><td class="wait">Kutilmoqda</td></tr>
+      </tbody>
+    </table>
+    <div class="note">Baholash varag'i faqat haqiqatan sinab ko'rilgan suhbat yozuvlari bilan to'ldiriladi. Taxmin yoki gumon bilan emas, buyruq ishlamagan holatlar ham shu holicha beriladi.</div>
+  </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik mosliklar, da'volar va ochiq savollar bir joyga jamlangan. Qidiring, bandni bosib qo'shnilarini ko'ring, "Izohini ko'rish" bilan matnga qaytinг.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl qilib yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) va bir nechta sahifani birlashtirish (kg.json) uchun.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:method/prompt-engineering", "type": "Method", "label": {"ko": "프롬프트 엔지니어링", "en": "Prompt engineering", "uz": "Prompt muhandisligi"}, "page": "index", "anchor": "#scroll", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": [], "definition": {"ko": "모델이 원하는 출력을 내도록 지시문을 설계하는 기술.", "uz": "Modelning kerakli natija berishi uchun ko'rsatmani loyihalash san'ati."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "Prompt", "uz": "Prompt"}, "page": "index", "anchor": "#scrollText", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm"], "match": [], "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "uz": "AI'ga nima yaratishni aytadigan matn."}}, {"id": "lab:concept/llm-agent", "type": "Concept", "label": {"ko": "에이전트", "en": "LLM agent", "uz": "Agent"}, "page": "index", "anchor": "#scroll", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm"], "match": [], "definition": {"ko": "목표를 받아 도구를 부르고 여러 단계를 스스로 실행하는 AI 시스템.", "uz": "Maqsadni qabul qilib, vositalarni chaqiradigan va bir nechta bosqichni o'zi bajaradigan AI tizimi."}}, {"id": "lab:concept/llm", "type": "Concept", "label": {"ko": "LLM", "en": "Large language model"}, "page": "index", "anchor": "#scroll", "level": 1, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm"], "match": [], "definition": {"ko": "수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성.", "uz": "Milliardlab–trillionlab parametrli katta til modeli. Universallik va emergent xususiyatlar."}}, {"id": "lab:topic/system-prompts", "type": "Topic", "label": {"ko": "시스템 지시문", "en": "System prompts", "uz": "Tizim ko'rsatmasi"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}, {"id": "lab:topic/prompt-patterns", "type": "Topic", "label": {"ko": "프롬프트 패턴", "en": "Prompt patterns", "uz": "Prompt naqshi"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}, {"id": "lab:topic/planning-agents", "type": "Topic", "label": {"ko": "계획과 반복 실행", "en": "Planning and iteration", "uz": "Reja va takroriy ijro"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/system-prompts", "anchor": "#scrollText", "confidence": "medium"}, {"s": "lab:method/prompt-engineering", "p": "lab:broader", "o": "lab:topic/prompt-patterns", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:method/prompt-engineering", "p": "lab:uses", "o": "lab:concept/prompt", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:relatedTo", "o": "lab:concept/llm", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/llm-agent", "p": "lab:broader", "o": "lab:topic/planning-agents", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/llm-agent", "p": "lab:uses", "o": "lab:concept/llm", "anchor": "#scroll", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"LLM의 마법 주문서 — Automate Anything (하루판)","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"LLM의 마법 주문서","schema:about":[{"@id":"lab:method/prompt-engineering"},{"@id":"lab:concept/llm-agent"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/prompt-engineering","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트 엔지니어링","@language":"ko"},{"@value":"Prompt engineering","@language":"en"}],"skos:definition":[{"@value":"모델이 원하는 출력을 내도록 지시문을 설계하는 기술.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#scroll","lab:broader":[{"@id":"lab:topic/prompt-patterns"}],"skos:broader":[{"@id":"lab:topic/prompt-patterns"}],"lab:uses":[{"@id":"lab:concept/prompt"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"Prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#scrollText","lab:broader":[{"@id":"lab:topic/system-prompts"}],"skos:broader":[{"@id":"lab:topic/system-prompts"}],"lab:relatedTo":[{"@id":"lab:concept/llm"}],"skos:related":[{"@id":"lab:concept/llm"}]},{"@id":"lab:concept/llm-agent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에이전트","@language":"ko"},{"@value":"LLM agent","@language":"en"}],"skos:definition":[{"@value":"목표를 받아 도구를 부르고 여러 단계를 스스로 실행하는 AI 시스템.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#scroll","lab:broader":[{"@id":"lab:topic/planning-agents"}],"skos:broader":[{"@id":"lab:topic/planning-agents"}],"lab:uses":[{"@id":"lab:concept/llm"}]},{"@id":"lab:concept/llm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"LLM","@language":"ko"},{"@value":"Large language model","@language":"en"}],"skos:definition":[{"@value":"수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#scroll"},{"@id":"lab:topic/system-prompts","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시스템 지시문","@language":"ko"},{"@value":"System prompts","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/prompt-patterns","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트 패턴","@language":"ko"},{"@value":"Prompt patterns","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/planning-agents","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"계획과 반복 실행","@language":"ko"},{"@value":"Planning and iteration","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "LLM sehrli buyrug'i — Automate Anything (Haru versiyasi)", "number": "01", "series": "LLM sehrli buyrug'i", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/prompt-engineering", "lab:concept/llm-agent"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/Automate_prompt_lab/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). LLM sehrli buyrug'i — Automate Anything (Haru versiyasi). v1.1.", "title_ko": "LLM의 마법 주문서 — Automate Anything (하루판)", "series_ko": "LLM의 마법 주문서", "suggestedCitation_ko": "안상선 (2026). LLM의 마법 주문서 — Automate Anything (하루판). v1.1.", "language": ["uz"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Asl nusxa: Lauren Tan (poteto), "Automate Anything" buyrug'i (Grok Bot uchun). Bu sahifa uning tuzilishini o'zbekchada qayta yaratib, yangiliklar tahliliga moslashtirgan nusxa.</p>
+    <p>Qayta tuzgan · matn: Ahn Sangsun (M-Robo kompaniyasi rahbari) · qahramon: Yordamchi (Haru), <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> · rasmlar: Genspark piksel-art</p>
+    <p>Repozitoriy: <a href="https://github.com/adminmrobo/Automate_prompt_lab">adminmrobo/Automate_prompt_lab</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Buyruq nusxalandi</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=document.getElementById('scrollText').innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('scrollText'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const x=document.getElementById('toast');x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1600);
+});
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

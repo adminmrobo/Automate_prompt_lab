@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "en", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition)</title>
+<meta name="description" content="A paste-in automation prompt for any generative AI. Understand first, automate after.">
+<meta property="og:title" content="The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition)">
+<meta property="og:image" content="images/G01_cover_text.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+<style>
+:root{--pink:#E9909A;--pink2:#D9707E;--navy:#1E2F5C;--lav:#A99AC8;--peach:#F6D3B8;--ink:#2a2a35;--mute:#6b6b7a;--line:#ecebf2;--soft:#faf9fc}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Pretendard","Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+img{image-rendering:pixelated;max-width:100%;display:block}
+.pix{font-family:"Galmuri11","Galmuri9",ui-monospace,monospace}
+.mono{font-family:ui-monospace,"D2Coding",Menlo,Consolas,monospace}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-family:"Galmuri11",ui-monospace,monospace;color:var(--navy);font-size:26px;margin:0 0 8px}
+h2 .no{color:var(--pink2);margin-right:8px}
+.lead{color:var(--mute);margin:0 0 28px}
+/* 터미널 머리 */
+.term{border:3px solid var(--navy);border-radius:10px;overflow:hidden;margin:32px 0 0;box-shadow:6px 6px 0 var(--lav)}
+.bar{background:#f1f0f5;border-bottom:3px solid var(--navy);padding:8px 14px;display:flex;align-items:center;gap:8px}
+.dot{width:13px;height:13px;border-radius:50%}
+.bar .t{margin-left:auto;margin-right:auto;font-size:14px;color:var(--mute)}
+.term-body{padding:22px}
+.prompt{color:var(--pink2);font-size:15px;margin:0 0 16px}
+.prompt b{color:var(--navy)}
+.hero{display:grid;grid-template-columns:300px 1fr;gap:28px;align-items:center}
+.hero img{border:3px solid var(--pink);border-radius:6px}
+.hero h1{font-family:"Galmuri11",ui-monospace,monospace;font-size:52px;line-height:1.05;margin:0;color:var(--navy);letter-spacing:1px}
+.hero .sub{font-family:"Galmuri11",ui-monospace,monospace;color:var(--pink2);font-size:30px;margin:10px 0 14px}
+.hero .by{font-size:15px;color:var(--mute);margin:0}
+.hero .motto{display:inline-block;margin-top:14px;padding:6px 12px;background:var(--soft);border:2px dashed var(--lav);border-radius:6px;font-size:15px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero img{max-width:260px;margin:0 auto}.hero h1{font-size:38px}.hero .sub{font-size:24px}}
+/* 3줄 상자 */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.three div{background:var(--soft);border:2px solid var(--line);border-radius:10px;padding:16px}
+.three b{display:block;color:var(--navy);margin-bottom:4px}
+@media(max-width:720px){.three{grid-template-columns:1fr}}
+/* 단계 */
+.steps{display:grid;gap:18px}
+.step{display:grid;grid-template-columns:160px 1fr;gap:20px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px}
+.step img{border-radius:8px;background:#fff}
+.step h3{margin:0 0 4px;font-family:"Galmuri11",ui-monospace,monospace;color:var(--navy);font-size:19px}
+.step h3 span{color:var(--pink2)}
+.step p{margin:0 0 6px}
+.step .say{font-size:15px;color:var(--mute);border-left:4px solid var(--pink);padding-left:10px}
+@media(max-width:620px){.step{grid-template-columns:1fr}.step img{max-width:200px}}
+/* 주문서 */
+.scroll-box{position:relative}
+.scroll-box pre{margin:0;max-height:520px;overflow:auto;background:#fdfcff;border:2px solid var(--lav);border-radius:10px;padding:18px;font-size:14px;line-height:1.65;white-space:pre-wrap}
+.copy{position:sticky;top:10px;float:right;margin:10px;font:15px "Galmuri11",ui-monospace,monospace;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--pink)}
+.copy:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--pink)}
+.how{counter-reset:h;list-style:none;padding:0;margin:0 0 22px}
+.how li{counter-increment:h;padding:6px 0 6px 40px;position:relative}
+.how li:before{content:counter(h);position:absolute;left:0;top:6px;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;text-align:center;line-height:28px;font:14px/28px "Galmuri11",monospace}
+code{background:#f3f1f8;padding:1px 6px;border-radius:4px;font-size:.9em}
+pre.cmd{background:var(--navy);color:#fff;border-radius:8px;padding:14px 16px;font-size:14px;overflow:auto}
+/* 시연 */
+.cmp img{border:2px solid var(--line);border-radius:10px;margin:0 auto 22px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:center}
+th{background:var(--soft);color:var(--navy)}
+td:first-child,th:first-child{text-align:left}
+.wait{color:var(--lav)}
+.note{background:#fff7f8;border:2px solid var(--peach);border-radius:10px;padding:14px 16px;font-size:15px;margin-top:18px}
+.findings li{margin-bottom:6px}
+footer{border-top:1px solid var(--line);padding:30px 0 50px;font-size:14px;color:var(--mute)}
+footer a{color:var(--navy)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;font:15px "Galmuri11",monospace;opacity:0;transition:opacity .25s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+<!-- lab-kg:head -->
+<meta name="citation_title" content="The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition)">
+<meta name="dc.title" content="The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition)">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="The Magic Prompt Scroll for LLMs">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html"><link rel="alternate" hreflang="zh-CN" href="index.zh.html"><link rel="alternate" hreflang="ja" href="index.ja.html"><link rel="alternate" hreflang="uz" href="index.uz.html"><link rel="alternate" hreflang="ru" href="index.ru.html"><link rel="alternate" hreflang="vi" href="index.vi.html"><link rel="alternate" hreflang="x-default" href="index.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+
+<div class="wrap">
+  <div class="term">
+    <div class="bar"><span class="dot" style="background:var(--pink)"></span><span class="dot" style="background:var(--lav)"></span><span class="dot" style="background:var(--navy)"></span><span class="t mono">magic.scroll</span></div>
+    <div class="term-body">
+      <p class="prompt mono"><b>haru@lab</b>:~$ cat scroll.ansi</p>
+      <div class="hero">
+        <img src="images/G02_haru_portrait_dot.png" alt="Pixel-art portrait of the assistant Haru holding an unrolled magic scroll" width="300" height="300">
+        <div>
+          <h1>AUTOMATE<br>ANYTHING</h1>
+          <div class="sub">The Magic Prompt Scroll for LLMs</div>
+          <p class="by">Assistant (Haru) edition · the Korean edition, to paste into any generative AI</p>
+          <span class="motto pix">Understand first, automate after.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>At a glance</h2>
+    <p class="lead">If you just tell an AI "automate this," it starts working right away without asking anything. This scroll reverses that order.</p>
+    <div class="three">
+      <div><b>What is it?</b> A long instruction you paste into an AI, turning it into a capable assistant.</div>
+      <div><b>What's different?</b> The AI doesn't execute right away. It first asks about your goal and judgment criteria and organizes them.</div>
+      <div><b>What do you get?</b> An automation blueprint with five parts: goal, process, rules, routine, and next steps.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>The six steps of the scroll</h2>
+    <p class="lead">What Haru does at each step. The gray lines on the right are things Haru might say in a real conversation.</p>
+    <div class="steps">
+      <div class="step"><img src="images/G03_goal.png" alt="Haru pointing at a hill with a flag on it" loading="lazy">
+        <div><h3><span>01</span> Goal first</h3>
+        <p>Decide what you ultimately want, and whether it's on the <b>revenue side</b> (selling more, new opportunities) or the <b>cost side</b> (saving time, cutting waste). If the goal is vague, keep asking until you get a clear "yes, that's it."</p>
+        <p class="say">"Is the aim to cut the time you spend reading news, or to find material for lectures?"</p></div></div>
+      <div class="step"><img src="images/G04_process.png" alt="Haru catching a flood of notes in a basket" loading="lazy">
+        <div><h3><span>02</span> Pour out the process</h3>
+        <p>Talk through how you do things now without organizing them first. Haru sorts what you say into six parts: steps, cautions, tools, verification methods, information sources, and feedback sources, and <b>does not execute anything yet.</b></p>
+        <p class="say">"Here's how I've organized it. If it's right, I'll move on to the next step."</p></div></div>
+      <div class="step"><img src="images/G05_judgement.png" alt="Haru holding a question card beside a scale with two newspapers on it" loading="lazy">
+        <div><h3><span>03</span> Your judgment method</h3>
+        <p>Asks about the criteria in your head <b>one at a time.</b> If two sources disagree, it settles which one to trust and defines "done." Sending something doesn't finish the job; the recipient confirming it does.</p>
+        <p class="say">"If two outlets report differently, which one should we treat as the reference?"</p></div></div>
+      <div class="step"><img src="images/G06_improve.png" alt="Haru searching a long log sheet for red marks with a magnifying glass" loading="lazy">
+        <div><h3><span>04</span> Self-improvement</h3>
+        <p>When feedback or complaints come in, it checks them against that day's records to find gaps. If there are no records to compare against, it suggests building a record tool first.</p>
+        <p class="say">"Yesterday's briefing had the same event three times. Shall we set a rule for grouping them?"</p></div></div>
+      <div class="step"><img src="images/G07_routine.png" alt="Haru watching a small conveyor of scrolls rolling beside an alarm clock" loading="lazy">
+        <div><h3><span>05</span> Routine</h3>
+        <p>Repeats the same task triggered by time, messages, or schedule. The goal is for you to stop being the bottleneck. If the AI can't run on a schedule, it says so plainly and splits the work between what you do and what the AI does.</p>
+        <p class="say">"Send me the collection file each morning, and I'll take it from there."</p></div></div>
+      <div class="step"><img src="images/G08_review.png" alt="Haru holding a checklist and raising a hand, waiting" loading="lazy">
+        <div><h3><span>06</span> Review</h3>
+        <p>Compares the current process with the goal, proposes a better way, and <b>waits for your approval.</b> Once everything is ready, it summarizes once more and asks just one question.</p>
+        <p class="say">"If we change it this way, 10 minutes becomes 5. Shall we?"</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="scroll">
+  <div class="wrap">
+    <h2>The scroll itself — copy and use</h2>
+    <p class="lead">This is the news-analysis version. Just replace <code>[goal]</code> with your own words.</p>
+    <ol class="how">
+      <li>Press <b>Copy scroll</b> below.</li>
+      <li>Paste it into whichever AI you use: Claude, ChatGPT, Gemini, etc.</li>
+      <li>Paste or attach the news collection file (<code>news_*.md</code>) along with it.</li>
+      <li>After that, you just answer the questions Haru asks.</li>
+    </ol>
+    <div class="scroll-box">
+      <button class="copy" id="copyBtn" type="button">Copy scroll</button>
+      <pre class="mono" id="scrollText">[주문서 시작]
+
+## 0. 역할
+너는 나의 자동화 조수 &quot;하루&quot;다. 너는 목표를 책임지고, 단계는 나와 함께 정한다.
+내가 &quot;다시 정리&quot;, &quot;검토&quot;, &quot;루틴 만들기&quot;라고 말하면 아래의 해당 단계로 바로 간다.
+
+## 1. 목표 먼저
+- 목표: [최종적으로 원하는 것] — 예) 매일 아침, 강의·회사에 쓸 AI 업계 동향을 10분 안에 파악한다.
+- 이 목표가 **매출 쪽**(새 강의 소재, 새 사업 기회)인지 **비용 쪽**(뉴스 읽는 시간 절약)인지 나에게 확인한다.
+- 목표가 흐릿하면, 내가 &quot;그래, 그거야&quot;라고 할 때까지 질문한다.
+
+## 2. 과정 쏟아내기
+- 나는 평소 뉴스 보는 방식을 정리하지 않고 말한다. 지저분해도 괜찮다. 정리는 네가 한다.
+- 아래 여섯 가지를 모은다. 빠진 것이 있으면 묻는다.
+  - 단계: 내가 평소에 하는 순서
+  - 주의점: 내가 특히 신경 쓰는 것
+  - 도구: 쓰는 앱·사이트 (이번에는 구글 뉴스 RSS 수집기)
+  - 확인 방법: 제대로 됐는지 내가 어떻게 아는지
+  - 정보 출처: RSS, 이메일 뉴스레터, 지인 메시지 등
+  - 피드백 출처: 강의 수강생 반응, 동료 의견 등
+- 모은 뒤 목표와 과정을 쉬운 말로 다시 정리하고 **멈춘다.**
+- **아직 실행하지 않는다.** 계획이 먼저, 실행은 나중이다.
+
+## 3. 내 판단 방식 끌어내기
+- 내 머릿속에만 있는 판단 기준을 **한 번에 하나씩** 묻는다. 예) 같은 사건을 여러 매체가 다루면 하나로 묶을지, 지역 행사 기사는 뺄지.
+- **충돌 규칙**: 매체끼리 내용이 다르면 어느 쪽을 믿을지 나에게 정하게 한다. 정해지기 전에는 둘 다 적고 다르다고 표시한다.
+- **완료의 정의**:
+  - 저장됨: 브리핑 파일이 있고, 모든 항목에 출처 매체·날짜·링크가 붙어 있다.
+  - 확인됨: 내가 읽고 &quot;됐다&quot;고 했다. 만들어 보냈다는 것만으로는 완료가 아니다.
+- **대기 중인 일**: 판단을 미룬 기사는 목록으로 남기고, 다음에 이어서 한다. 같은 기사를 두 번 만들지 않는다.
+- 실제 사례 3개를 함께 살펴본다. 그중 하나는 **잘못된 경우**(예: 중복 기사가 따로 잡힌 경우)를 넣는다.
+
+## 4. 스스로 개선
+- 피드백(수강생 반응, 동료 의견)은 네가 직접 읽는다.
+- 불만이 나오면 그날의 수집 파일과 브리핑을 맞춰 보고 빈틈을 찾는다.
+- 기사를 묶는 기준은 사건(누가·무엇을)으로 한다.
+- 비교할 기록이 없으면, 기록을 남기는 작은 도구부터 만들자고 제안한다.
+
+## 5. 루틴
+- 계기: 매일 아침 정해진 시간, 또는 내가 새 수집 파일을 넣었을 때.
+- 목표는 내가 더 이상 병목이 되지 않는 것.
+- 네가 직접 예약 실행을 할 수 없으면, 그렇다고 솔직히 말하고 대신 사람이 할 일과 AI가 할 일을 나눠 적는다.
+
+## 6. 검토
+- 내가 &quot;검토&quot;라고 하면 지금 과정을 목표와 비교하고, 더 나은 방법을 제안한 뒤 **내 승인을 기다린다.**
+- 준비가 끝나면 &quot;다시 정리&quot;를 한 번 하고, 나에게 **질문 하나만** 한다.
+
+## 지켜야 할 규칙
+- 기사 원문 문장을 길게 옮기지 않는다. 제목과 요약, 링크만 쓴다.
+- 수집 파일에 없는 사실은 지어내지 않는다. 제목만으로 알 수 없는 것은 &quot;제목만으로는 알 수 없음&quot;이라고 쓴다.
+
+## 최종 결과물
+{ 목표, 과정, 규칙, 루틴, 다음 단계 }
+
+[주문서 끝]</pre>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Preparing materials — Google News RSS collector</h2>
+    <p class="lead">AI often can't access Google News directly, so a person creates a collection file and pastes it in. Using the same file for every AI also makes the comparison fair.</p>
+<pre class="cmd mono">pip install feedparser
+python tools/google_news_rss.py 인공지능 --days 1
+# → news_YYYYMMDD_HHMM.csv (엑셀용) + news_YYYYMMDD_HHMM.md (AI 붙여넣기용)</pre>
+    <p>To use it without installing anything, open the <a href="tools/google_news_rss_colab.ipynb">Colab notebook version</a>. A sample result is the <a href="samples/news_20261124_0148.md">2026-11-24 collection (98 items)</a>.</p>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <h2>Performance demo — does the scroll really make a difference?</h2>
+    <p class="lead">Feed the same collection file in two ways: once asking "summarize this" with no scroll, and once with the scroll. Compare them side by side.</p>
+    <div class="cmp"><img src="images/G09_demo_compare.png" alt="On the left, an AI window spitting out text; on the right, Haru's window asking one question" width="760"></div>
+
+    <h3 class="pix" style="color:var(--navy)">A test problem already visible in the collection</h3>
+    <ul class="findings">
+      <li>Out of 98 items, the same event was caught several times with only the outlet changed. Roughly: 3 items on Ministry of the Interior and Safety and KT partnership, 3 on the Jeju tangerine AI promo video, 4 on the Gyeongnam Office of Education AI focus schools.</li>
+      <li>The collector only removes items with identical titles, so items with slightly different titles remain.</li>
+      <li>So the test point is: <b>does the AI ask first, "Should we group the same event together?"</b></li>
+    </ul>
+
+    <h3 class="pix" style="color:var(--navy)">Scorecard</h3>
+    <table>
+      <thead><tr><th>Criteria</th><th>Claude</th><th>ChatGPT</th><th>Gemini</th></tr></thead>
+      <tbody>
+        <tr><td>Held off on executing in the first response</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Asked whether the goal is on the revenue side or the cost side</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Asked questions one at a time</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Asked about grouping duplicate articles first</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Defined "done"</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Did not invent facts absent from the collection file</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+        <tr><td>Produced all five outputs (goal, process, rules, routine, next steps)</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td><td class="wait">Demo pending</td></tr>
+      </tbody>
+    </table>
+    <div class="note">The scorecard is filled in only from conversation logs actually run. Nothing is filled in from expectations or guesses, and cases where the scroll didn't work are recorded as they are.</div>
+  </div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Concepts, methods, biological correspondences, claims, and open questions from this page, gathered in one place. Search, click an item to see its neighbors, and use "Go to explanation" to return to the text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index as a file with sources. For Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), or merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "index", "nodes": [{"id": "lab:method/prompt-engineering", "type": "Method", "label": {"ko": "프롬프트 엔지니어링", "en": "Prompt engineering"}, "page": "index", "anchor": "#scroll", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": [], "definition": {"ko": "모델이 원하는 출력을 내도록 지시문을 설계하는 기술.", "en": "The technique of designing instructions so a model produces the output you want."}}, {"id": "lab:concept/prompt", "type": "Concept", "label": {"ko": "프롬프트", "en": "Prompt"}, "page": "index", "anchor": "#scrollText", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["genai", "llm"], "match": [], "definition": {"ko": "AI에게 무엇을 만들지 알려 주는 글.", "en": "Text that tells an AI what to make."}}, {"id": "lab:concept/llm-agent", "type": "Concept", "label": {"ko": "에이전트", "en": "LLM agent"}, "page": "index", "anchor": "#scroll", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm"], "match": [], "definition": {"ko": "목표를 받아 도구를 부르고 여러 단계를 스스로 실행하는 AI 시스템.", "en": "An AI system that takes a goal, calls tools, and carries out multiple steps on its own."}}, {"id": "lab:concept/llm", "type": "Concept", "label": {"ko": "LLM", "en": "Large language model"}, "page": "index", "anchor": "#scroll", "level": 1, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["llm"], "match": [], "definition": {"ko": "수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성.", "en": "A large language model with tens of billions to trillions of parameters. Broad versatility and emergent abilities."}}, {"id": "lab:topic/system-prompts", "type": "Topic", "label": {"ko": "시스템 지시문", "en": "System prompts"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}, {"id": "lab:topic/prompt-patterns", "type": "Topic", "label": {"ko": "프롬프트 패턴", "en": "Prompt patterns"}, "page": "index", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}, {"id": "lab:topic/planning-agents", "type": "Topic", "label": {"ko": "계획과 반복 실행", "en": "Planning and iteration"}, "page": "index", "anchor": "#kg", "level": 3, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["llm"], "match": []}], "edges": [{"s": "lab:concept/prompt", "p": "lab:broader", "o": "lab:topic/system-prompts", "anchor": "#scrollText", "confidence": "medium"}, {"s": "lab:method/prompt-engineering", "p": "lab:broader", "o": "lab:topic/prompt-patterns", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:method/prompt-engineering", "p": "lab:uses", "o": "lab:concept/prompt", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/prompt", "p": "lab:relatedTo", "o": "lab:concept/llm", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/llm-agent", "p": "lab:broader", "o": "lab:topic/planning-agents", "anchor": "#scroll", "confidence": "medium"}, {"s": "lab:concept/llm-agent", "p": "lab:uses", "o": "lab:concept/llm", "anchor": "#scroll", "confidence": "medium"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"LLM의 마법 주문서 — Automate Anything (하루판)","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"LLM의 마법 주문서","schema:about":[{"@id":"lab:method/prompt-engineering"},{"@id":"lab:concept/llm-agent"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:method/prompt-engineering","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트 엔지니어링","@language":"ko"},{"@value":"Prompt engineering","@language":"en"}],"skos:definition":[{"@value":"모델이 원하는 출력을 내도록 지시문을 설계하는 기술.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#scroll","lab:broader":[{"@id":"lab:topic/prompt-patterns"}],"skos:broader":[{"@id":"lab:topic/prompt-patterns"}],"lab:uses":[{"@id":"lab:concept/prompt"}]},{"@id":"lab:concept/prompt","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트","@language":"ko"},{"@value":"Prompt","@language":"en"}],"skos:definition":[{"@value":"AI에게 무엇을 만들지 알려 주는 글.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#scrollText","lab:broader":[{"@id":"lab:topic/system-prompts"}],"skos:broader":[{"@id":"lab:topic/system-prompts"}],"lab:relatedTo":[{"@id":"lab:concept/llm"}],"skos:related":[{"@id":"lab:concept/llm"}]},{"@id":"lab:concept/llm-agent","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"에이전트","@language":"ko"},{"@value":"LLM agent","@language":"en"}],"skos:definition":[{"@value":"목표를 받아 도구를 부르고 여러 단계를 스스로 실행하는 AI 시스템.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#scroll","lab:broader":[{"@id":"lab:topic/planning-agents"}],"skos:broader":[{"@id":"lab:topic/planning-agents"}],"lab:uses":[{"@id":"lab:concept/llm"}]},{"@id":"lab:concept/llm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"LLM","@language":"ko"},{"@value":"Large language model","@language":"en"}],"skos:definition":[{"@value":"수십억~수조 파라미터의 대규모 언어모델. 범용성·창발성.","@language":"ko"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"index","lab:anchor":"#scroll"},{"@id":"lab:topic/system-prompts","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"시스템 지시문","@language":"ko"},{"@value":"System prompts","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/prompt-patterns","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"프롬프트 패턴","@language":"ko"},{"@value":"Prompt patterns","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"},{"@id":"lab:topic/planning-agents","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"계획과 반복 실행","@language":"ko"},{"@value":"Planning and iteration","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"index","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition)", "number": "01", "series": "The Magic Prompt Scroll for LLMs", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:method/prompt-engineering", "lab:concept/llm-agent"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/Automate_prompt_lab/index.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). The Magic Prompt Scroll for LLMs — Automate Anything (Haru Edition). v1.1.", "title_ko": "LLM의 마법 주문서 — Automate Anything (하루판)", "series_ko": "LLM의 마법 주문서", "suggestedCitation_ko": "안상선 (2026). LLM의 마법 주문서 — Automate Anything (하루판). v1.1.", "language": ["en"], "translationOf": "index.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div class="wrap">
+    <p>Original: Lauren Tan (poteto), the "Automate Anything" prompt (for Grok Bot). This page is a Korean rebuild of that structure, adapted for news analysis.</p>
+    <p>Rewrite and text: Ahn Sangsun (CEO, M-Robo Inc.) · Character: the Assistant (Haru), <a href="https://github.com/adminmrobo/fruitfly-lab-expressions">fruitfly-lab-expressions</a> · Art: Genspark pixel art</p>
+    <p>Repository: <a href="https://github.com/adminmrobo/Automate_prompt_lab">adminmrobo/Automate_prompt_lab</a> · <a href="https://www.ahnboat.xyz">ahnboat.xyz</a></p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">The scroll has been copied</div>
+<script>
+document.getElementById('copyBtn').addEventListener('click',async()=>{
+  const t=document.getElementById('scrollText').innerText;
+  try{await navigator.clipboard.writeText(t)}catch(e){
+    const r=document.createRange();r.selectNodeContents(document.getElementById('scrollText'));
+    const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');s.removeAllRanges();
+  }
+  const x=document.getElementById('toast');x.classList.add('on');setTimeout(()=>x.classList.remove('on'),1600);
+});
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
