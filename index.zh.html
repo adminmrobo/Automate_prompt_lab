@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}.step[id]{scroll-margin-top:80px}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "zh", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
 function U(l){return C.urls[l]}
 function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
 function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
@@ -155,32 +155,32 @@ footer a{color:var(--navy)}
   </div>
 </section>
 
-<section>
+<section id="steps">
   <div class="wrap">
     <h2>咒语书的六个步骤</h2>
     <p class="lead">Haru 在每个步骤做的事。右侧灰色行是实际对话中 Haru 可能说的话。</p>
     <div class="steps">
-      <div class="step"><img src="images/G03_goal.png" alt="Haru 指着插有旗帜的山丘" loading="lazy">
+      <div class="step" id="step01"><img src="images/G03_goal.png" alt="Haru 指着插有旗帜的山丘" loading="lazy">
         <div><h3><span>01</span> 先定目标</h3>
         <p>先确定最终想要什么，并判断是<b>销售侧</b>（多卖、找新机会）还是<b>成本侧</b>（节省时间、减少浪费）。目标模糊时，会一直问到你说“对，就是这个”为止。</p>
         <p class="say">“您是想减少读新闻的时间，还是想找课程素材？”</p></div></div>
-      <div class="step"><img src="images/G04_process.png" alt="Haru 用篮子接住纷飞便签的画面" loading="lazy">
+      <div class="step" id="step02"><img src="images/G04_process.png" alt="Haru 用篮子接住纷飞便签的画面" loading="lazy">
         <div><h3><span>02</span> 倾倒过程</h3>
         <p>不用整理，直接用语言倾倒。Haru 会按步骤 · 注意事项 · 工具 · 确认方法 · 信息来源 · 反馈来源六类接收并整理，<b>并且暂不执行。</b></p>
         <p class="say">“整理下来是这样。对的话我们进入下一步。”</p></div></div>
-      <div class="step"><img src="images/G05_judgement.png" alt="Haru 举着问号卡片，旁边是两份报纸与天平" loading="lazy">
+      <div class="step" id="step03"><img src="images/G05_judgement.png" alt="Haru 举着问号卡片，旁边是两份报纸与天平" loading="lazy">
         <div><h3><span>03</span> 我的判断方式</h3>
         <p>把只存在于脑中的标准<b>一次只问一个</b>。两个来源不一致时，确定以哪边为准，并定义“完成”。做完发出去不算结束，要由接收的人确认才算结束。</p>
         <p class="say">“两家媒体报道不一致时，以哪一方为准？”</p></div></div>
-      <div class="step"><img src="images/G06_improve.png" alt="Haru 拿放大镜在长记录表中找红色标记" loading="lazy">
+      <div class="step" id="step04"><img src="images/G06_improve.png" alt="Haru 拿放大镜在长记录表中找红色标记" loading="lazy">
         <div><h3><span>04</span> 自我改进</h3>
         <p>收到不满或反馈时，与当天的记录对照，找出漏洞。没有可比较的记录时，建议先做一个记录工具。</p>
         <p class="say">“昨天的简报里同一事件出现了三次。要不要定个合并标准？”</p></div></div>
-      <div class="step"><img src="images/G07_routine.png" alt="Haru 在闹钟旁看着卷轴转动的小传送带" loading="lazy">
+      <div class="step" id="step05"><img src="images/G07_routine.png" alt="Haru 在闹钟旁看着卷轴转动的小传送带" loading="lazy">
         <div><h3><span>05</span> 例行</h3>
         <p>以时间 · 消息 · 日程为契机，反复做同样的事。目标是让你不再成为瓶颈。如果 AI 无法定时执行，会坦白说明，并划分哪些由人做、哪些由 AI 做。</p>
         <p class="say">“每天早上您放入采集文件，之后的事情由我来做。”</p></div></div>
-      <div class="step"><img src="images/G08_review.png" alt="Haru 手持检查表举手等待" loading="lazy">
+      <div class="step" id="step06"><img src="images/G08_review.png" alt="Haru 手持检查表举手等待" loading="lazy">
         <div><h3><span>06</span> 复盘</h3>
         <p>将当前过程与目标比较，提出更好的方法，并<b>等待你的批准。</b>准备好后再整理一次，只问一个问题。</p>
         <p class="say">“这样改的话，10 分钟能变成 5 分钟。要改吗？”</p></div></div>

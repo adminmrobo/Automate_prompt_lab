@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}.step[id]{scroll-margin-top:80px}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "index.html", "en": "index.en.html", "zh": "index.zh.html", "ja": "index.ja.html", "uz": "index.uz.html", "ru": "index.ru.html", "vi": "index.vi.html"}, "cur": "vi", "auto": true, "key": "automate_prompt_lab_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
 function U(l){return C.urls[l]}
 function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
 function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
@@ -155,32 +155,32 @@ footer a{color:var(--navy)}
   </div>
 </section>
 
-<section>
+<section id="steps">
   <div class="wrap">
     <h2>Sáu bước của prompt</h2>
     <p class="lead">Đây là việc Haru làm ở từng bước. Dòng xám bên phải là câu Haru có thể nói trong hội thoại thực tế.</p>
     <div class="steps">
-      <div class="step"><img src="images/G03_goal.png" alt="Haru chỉ vào ngọn đồi có cắm cờ" loading="lazy">
+      <div class="step" id="step01"><img src="images/G03_goal.png" alt="Haru chỉ vào ngọn đồi có cắm cờ" loading="lazy">
         <div><h3><span>01</span> Mục tiêu trước</h3>
         <p>Xác định điều cuối cùng bạn muốn, và đó là <b>mảng doanh thu</b> (bán nhiều hơn, cơ hội mới) hay <b>mảng chi phí</b> (cắt giảm thời gian, lãng phí). Nếu mục tiêu còn mờ, Haru sẽ hỏi cho đến khi bạn nói "đúng rồi, chính là cái đó".</p>
         <p class="say">"Mục đích là giảm thời gian đọc tin, hay là tìm đề tài bài giảng?"</p></div></div>
-      <div class="step"><img src="images/G04_process.png" alt="Haru hứng những tờ ghi chú đang đổ xuống vào một cái giỏ" loading="lazy">
+      <div class="step" id="step02"><img src="images/G04_process.png" alt="Haru hứng những tờ ghi chú đang đổ xuống vào một cái giỏ" loading="lazy">
         <div><h3><span>02</span> Đổ hết quy trình ra</h3>
         <p>Bạn kể cách làm hiện tại bằng lời, chưa cần sắp xếp. Haru nhận và sắp xếp theo sáu mục: các bước · điểm cần chú ý · công cụ · cách kiểm tra · nguồn thông tin · nguồn phản hồi, rồi <b>chưa thực hiện gì cả.</b></p>
         <p class="say">"Sắp xếp lại thì thế này. Nếu đúng, tôi chuyển sang bước tiếp theo nhé."</p></div></div>
-      <div class="step"><img src="images/G05_judgement.png" alt="Haru cầm thẻ dấu hỏi, bên cạnh là cân với hai tờ báo" loading="lazy">
+      <div class="step" id="step03"><img src="images/G05_judgement.png" alt="Haru cầm thẻ dấu hỏi, bên cạnh là cân với hai tờ báo" loading="lazy">
         <div><h3><span>03</span> Cách tôi phán đoán</h3>
         <p>Haru hỏi từng tiêu chí đang nằm trong đầu bạn, <b>mỗi lần một điều</b>. Nếu hai nguồn khác nhau, bạn chọn tin bên nào, và định nghĩa "xong". Gửi đi không phải là xong, người nhận phải kiểm tra xong mới là xong.</p>
         <p class="say">"Nếu hai báo đưa tin khác nhau, mình lấy bên nào làm chuẩn?"</p></div></div>
-      <div class="step"><img src="images/G06_improve.png" alt="Haru dùng kính lúp tìm dấu đỏ trong tờ ghi chép dài" loading="lazy">
+      <div class="step" id="step04"><img src="images/G06_improve.png" alt="Haru dùng kính lúp tìm dấu đỏ trong tờ ghi chép dài" loading="lazy">
         <div><h3><span>04</span> Tự cải thiện</h3>
         <p>Khi có phản hồi hoặc phàn nàn, Haru đối chiếu với ghi chép của ngày đó để tìm chỗ hổng. Nếu chưa có ghi chép để so, Haru đề nghị làm công cụ ghi lại trước.</p>
         <p class="say">"Bản tin sáng qua có cùng một sự kiện bị bắt ba lần. Mình đặt tiêu chí gộp nhé?"</p></div></div>
-      <div class="step"><img src="images/G07_routine.png" alt="Haru ngồi cạnh đồng hồ báo thức, nhìn băng chuyền nhỏ đang chạy cuộn bùa" loading="lazy">
+      <div class="step" id="step05"><img src="images/G07_routine.png" alt="Haru ngồi cạnh đồng hồ báo thức, nhìn băng chuyền nhỏ đang chạy cuộn bùa" loading="lazy">
         <div><h3><span>05</span> Thói quen</h3>
         <p>Lặp lại việc cũ theo thời điểm, tin nhắn hoặc lịch. Mục tiêu là để bạn không còn là nút thắt. Nếu AI không thể chạy theo lịch, Haru nói thẳng điều đó và chia việc nào người làm, việc nào AI làm.</p>
         <p class="say">"Mỗi sáng bạn đưa file thu thập vào, phần còn lại mình lo."</p></div></div>
-      <div class="step"><img src="images/G08_review.png" alt="Haru cầm bảng kiểm tra và giơ tay chờ" loading="lazy">
+      <div class="step" id="step06"><img src="images/G08_review.png" alt="Haru cầm bảng kiểm tra và giơ tay chờ" loading="lazy">
         <div><h3><span>06</span> Rà soát</h3>
         <p>Khi so quy trình hiện tại với mục tiêu, Haru đề xuất cách tốt hơn và <b>chờ bạn duyệt.</b> Khi chuẩn bị xong, Haru sắp xếp lại một lần nữa rồi chỉ hỏi đúng một câu.</p>
         <p class="say">"Nếu đổi thế này, 10 phút sẽ thành 5 phút. Có đổi không?"</p></div></div>
